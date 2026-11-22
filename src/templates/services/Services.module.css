@@ -43,6 +43,22 @@
 
 .logoIcon { font-size: 2rem; }
 
+/* Two-line logo lockup: business name big, descriptor small below it.
+   Only used when the demo JSON supplies logoLine2. */
+.logoText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.logoLine1 { display: block; }
+
+.logoLine2 {
+  display: block;
+  font-size: 0.55em;
+  font-weight: 600;
+}
+
 .nav {
   display: flex;
   gap: 2rem;

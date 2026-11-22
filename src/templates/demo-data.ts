@@ -47,6 +47,8 @@ export type BusinessDemoData = {
   about?: string;
   /** Short tagline supplied by the sweep, e.g. "Elevated colour, done properly" */
   tagline?: string;
+  /** Small second line under the business name in the logo/hero lockup, e.g. "And Home Appliances Technician" — renders smaller below the name when present. */
+  logoLine2?: string;
   /** Where bookings actually happen (Fresha/Timely/Setmore/own site link). Never invented. */
   bookingUrl?: string;
   /** Real services offered, taken from the GBP categories/services */

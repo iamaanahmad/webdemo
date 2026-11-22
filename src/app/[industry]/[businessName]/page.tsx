@@ -97,6 +97,7 @@ export default async function DynamicDemoPage({ params, searchParams }: PageProp
         displayName={displayName}
         currentVariant={variantId || '1'}
         variants={variants}
+        phone={demo?.phone}
       />
     </>
   );

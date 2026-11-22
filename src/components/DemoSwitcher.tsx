@@ -10,11 +10,14 @@ interface DemoSwitcherProps {
   displayName: string;
   currentVariant: string;
   variants: { id: string; name: string }[];
+  /** Business phone from the demo JSON. When supplied, the WhatsApp button
+   *  contacts the business; otherwise it stays the CIT lead-capture button. */
+  phone?: string;
 }
 
 const WHATSAPP_NUMBER = '917645969281';
 
-export default function DemoSwitcher({ currentIndustry, businessName, displayName, currentVariant, variants }: DemoSwitcherProps) {
+export default function DemoSwitcher({ currentIndustry, businessName, displayName, currentVariant, variants, phone }: DemoSwitcherProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
 
@@ -22,8 +25,13 @@ export default function DemoSwitcher({ currentIndustry, businessName, displayNam
 
   if (!mounted) return null;
 
-  const whatsappMessage = `Hi, I saw the demo website you made for ${displayName}. I want one for my business!`;
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
+  // Business demo with a phone: WhatsApp the business. Generic showcase
+  // (no phone): keep the CIT lead-capture button exactly as before.
+  const whatsappNumber = phone ? phone.replace(/[^0-9]/g, '') : WHATSAPP_NUMBER;
+  const whatsappMessage = phone
+    ? 'Hi! I came across your website and I need some help.'
+    : `Hi, I saw the demo website you made for ${displayName}. I want one for my business!`;
+  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
   const showSwitcher = variants.length > 1;
 
   return (

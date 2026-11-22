@@ -36,7 +36,14 @@ const ServicesTemplate: React.FC<TemplateProps> = ({ businessName, demo }) => {
           <span className={styles.logoIcon} aria-hidden="true">
             <ServiceMark industry="services" size={24} />
           </span>
-          {businessName}
+          {demo?.logoLine2 ? (
+            <span className={styles.logoText}>
+              <span className={styles.logoLine1}>{businessName}</span>
+              <span className={styles.logoLine2}>{demo.logoLine2}</span>
+            </span>
+          ) : (
+            businessName
+          )}
         </div>
         <nav className={styles.nav}>
           <a href="#about">About Us</a>

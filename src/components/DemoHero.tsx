@@ -49,7 +49,14 @@ export default function DemoHero({
   const content = (
     <div className={styles.heroContent}>
       {demo?.city && <p className={styles.eyebrow}>{demo.city}</p>}
-      <h1>{name}</h1>
+      {demo?.logoLine2 ? (
+        <h1>
+          <span className={styles.heroNameLine1}>{name}</span>
+          <span className={styles.heroNameLine2}>{demo.logoLine2}</span>
+        </h1>
+      ) : (
+        <h1>{name}</h1>
+      )}
       {subhead && <p className={styles.subhead}>{subhead}</p>}
       <RatingBadge demo={demo} />
       <div className={styles.heroButtons}>
