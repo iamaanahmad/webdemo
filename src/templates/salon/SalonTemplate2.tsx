@@ -17,9 +17,6 @@ const SalonTemplate2: React.FC<TemplateProps> = ({ businessName, demo }) => {
 
   return (
     <div className={styles.container}>
-      <div className={styles.topBar}>
-        Website concept by CIT India. Not the official business website. No appointments are accepted here. Images are illustrative.
-      </div>
       <header className={styles.header}>
         <div className={styles.logo}>{name}</div>
         <nav className={styles.nav}>

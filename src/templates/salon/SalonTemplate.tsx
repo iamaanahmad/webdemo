@@ -10,9 +10,6 @@ const SalonTemplate: React.FC<TemplateProps> = ({ businessName, demo }) => {
   const name = demo?.businessName || businessName;
   return (
     <div className={styles.container}>
-      <aside style={{padding: '0.8rem 1.2rem', textAlign: 'center', background: '#252126', color: '#fff', fontSize: '0.9rem'}}>
-        Website concept by CIT India. Not the official business website. No appointments are accepted here. Images are illustrative.
-      </aside>
       <header className={styles.header}>
         <div className={styles.logo}>{name}</div>
         <nav className={styles.nav}>
